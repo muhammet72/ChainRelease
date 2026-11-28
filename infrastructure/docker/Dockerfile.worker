@@ -1,0 +1,84 @@
+# syntax=docker/dockerfile:1
+
+FROM ghcr.io/foundry-rs/foundry:latest AS foundry-bin
+
+FROM node:20-bookworm-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/blockchain/package.json ./packages/blockchain/package.json
+COPY packages/sdk/package.json ./packages/sdk/package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/worker/package.json ./apps/worker/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY contracts/package.json ./contracts/package.json
+RUN npm ci
+
+FROM deps AS builder
+WORKDIR /app
+COPY packages/config ./packages/config
+COPY packages/shared ./packages/shared
+COPY packages/blockchain ./packages/blockchain
+COPY apps/worker ./apps/worker
+COPY contracts ./contracts
+RUN npm run build --workspace=@chainrelease/config \
+ && npm run build --workspace=@chainrelease/shared \
+ && npm run build --workspace=@chainrelease/blockchain \
+ && npm run build --workspace=@chainrelease/worker
+
+FROM node:20-bookworm-slim AS prod-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/blockchain/package.json ./packages/blockchain/package.json
+COPY packages/sdk/package.json ./packages/sdk/package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/worker/package.json ./apps/worker/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY contracts/package.json ./contracts/package.json
+RUN npm ci --omit=dev && npm cache clean --force
+
+FROM node:20-bookworm-slim AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV VIRTUAL_ENV=/opt/slither-venv
+ENV SOLC_SELECT_HOME=/opt/solc-select
+ENV HOME=/home/node
+ENV PATH="/opt/slither-venv/bin:/usr/local/bin:${PATH}"
+ENV SLITHER_BIN=/opt/slither-venv/bin/slither
+ENV FOUNDRY_BIN=/usr/local/bin/forge
+
+# Install Python 3 + Slither + official solc 0.8.24 binary in glibc runtime accessible by non-root USER node
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 python3-venv python3-pip ca-certificates curl git \
+ && python3 -m venv /opt/slither-venv \
+ && /opt/slither-venv/bin/pip install --no-cache-dir slither-analyzer==0.10.4 solc-select==1.0.4 \
+ && mkdir -p /home/node/.solc-select/artifacts/solc-0.8.24 /home/node/.cache/chainrelease/solc /opt/solc-select \
+ && curl -fsSL https://binaries.soliditylang.org/linux-amd64/solc-linux-amd64-v0.8.24+commit.e11b9ed9 -o /home/node/.solc-select/artifacts/solc-0.8.24/solc-0.8.24 \
+ && chmod +x /home/node/.solc-select/artifacts/solc-0.8.24/solc-0.8.24 \
+ && printf '0.8.24' > /home/node/.solc-select/global-version \
+ && chown -R node:node /home/node /opt/solc-select \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install official Foundry binaries (forge, cast)
+COPY --from=foundry-bin /usr/local/bin/forge /usr/local/bin/forge
+COPY --from=foundry-bin /usr/local/bin/cast /usr/local/bin/cast
+
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=prod-deps --chown=node:node /app/package.json ./package.json
+COPY --from=builder --chown=node:node /app/packages/config/package.json ./packages/config/package.json
+COPY --from=builder --chown=node:node /app/packages/config/dist ./packages/config/dist
+COPY --from=builder --chown=node:node /app/packages/shared/package.json ./packages/shared/package.json
+COPY --from=builder --chown=node:node /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder --chown=node:node /app/packages/blockchain/package.json ./packages/blockchain/package.json
+COPY --from=builder --chown=node:node /app/packages/blockchain/dist ./packages/blockchain/dist
+COPY --from=builder --chown=node:node /app/contracts ./contracts
+COPY --from=builder --chown=node:node /app/apps/worker/package.json ./apps/worker/package.json
+COPY --from=builder --chown=node:node /app/apps/worker/dist ./apps/worker/dist
+
+USER node
+HEALTHCHECK --interval=20s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "require('fs').accessSync('/tmp/worker-healthy')" || exit 1
+CMD ["node", "apps/worker/dist/index.js"]

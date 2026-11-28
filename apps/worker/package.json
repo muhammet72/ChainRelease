@@ -1,0 +1,23 @@
+{
+  "name": "@chainrelease/worker",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run --testTimeout=30000"
+  },
+  "dependencies": {
+    "@chainrelease/blockchain": "*",
+    "@chainrelease/config": "*",
+    "@chainrelease/shared": "*",
+    "bullmq": "^5.28.2",
+    "ioredis": "^5.4.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  }
+}

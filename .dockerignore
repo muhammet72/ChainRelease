@@ -1,0 +1,23 @@
+# Dependencies (installed cleanly via npm ci inside Docker)
+node_modules
+**/node_modules
+
+# Secrets & local env files (never copy into images)
+.env
+.env.*
+!.env.example
+
+# Build artifacts & local runtime data
+**/dist
+**/.next
+**/.turbo
+apps/api/.data
+coverage
+*.log
+
+# VCS & documentation
+.git
+.gitignore
+.agent
+docs
+*.md

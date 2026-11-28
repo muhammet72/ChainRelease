@@ -1,0 +1,64 @@
+# syntax=docker/dockerfile:1
+
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/blockchain/package.json ./packages/blockchain/package.json
+COPY packages/sdk/package.json ./packages/sdk/package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/worker/package.json ./apps/worker/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY contracts/package.json ./contracts/package.json
+RUN npm ci
+
+FROM deps AS builder
+WORKDIR /app
+ARG NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+COPY packages/config ./packages/config
+COPY packages/shared ./packages/shared
+COPY packages/blockchain ./packages/blockchain
+COPY packages/sdk ./packages/sdk
+COPY apps/web ./apps/web
+RUN npm run build --workspace=@chainrelease/config \
+ && npm run build --workspace=@chainrelease/shared \
+ && npm run build --workspace=@chainrelease/blockchain \
+ && npm run build --workspace=@chainrelease/sdk \
+ && npm run build --workspace=@chainrelease/web
+
+FROM node:20-alpine AS prod-deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/config/package.json ./packages/config/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/blockchain/package.json ./packages/blockchain/package.json
+COPY packages/sdk/package.json ./packages/sdk/package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/worker/package.json ./apps/worker/package.json
+COPY apps/web/package.json ./apps/web/package.json
+COPY contracts/package.json ./contracts/package.json
+RUN npm ci --omit=dev && npm cache clean --force
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=prod-deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=prod-deps --chown=node:node /app/package.json ./package.json
+COPY --from=builder --chown=node:node /app/packages/config/package.json ./packages/config/package.json
+COPY --from=builder --chown=node:node /app/packages/config/dist ./packages/config/dist
+COPY --from=builder --chown=node:node /app/packages/shared/package.json ./packages/shared/package.json
+COPY --from=builder --chown=node:node /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder --chown=node:node /app/packages/blockchain/package.json ./packages/blockchain/package.json
+COPY --from=builder --chown=node:node /app/packages/blockchain/dist ./packages/blockchain/dist
+COPY --from=builder --chown=node:node /app/packages/sdk/package.json ./packages/sdk/package.json
+COPY --from=builder --chown=node:node /app/packages/sdk/dist ./packages/sdk/dist
+COPY --from=builder --chown=node:node /app/apps/web/package.json ./apps/web/package.json
+COPY --from=builder --chown=node:node /app/apps/web/next.config.mjs ./apps/web/next.config.mjs
+COPY --from=builder --chown=node:node /app/apps/web/.next ./apps/web/.next
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:3000 || exit 1
+CMD ["npm", "run", "start", "--workspace=@chainrelease/web"]

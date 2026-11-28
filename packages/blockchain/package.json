@@ -1,0 +1,16 @@
+{
+  "name": "@chainrelease/blockchain",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').copyFileSync('src/compiler-worker-runner.cjs','dist/compiler-worker-runner.cjs')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@chainrelease/shared": "*",
+    "solc": "0.8.24",
+    "viem": "^2.21.53"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "chainrelease",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChainRelease — Smart Contract Release Management, Security Analysis & Blockchain Monitoring SaaS",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "contracts"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@chainrelease/config && npm run build --workspace=@chainrelease/shared && npm run build --workspace=@chainrelease/blockchain && npm run build --workspace=@chainrelease/sdk && npm run build --workspace=@chainrelease/api && npm run build --workspace=@chainrelease/worker && npm run build --workspace=@chainrelease/web",
+    "typecheck": "npm run typecheck --workspace=@chainrelease/config && npm run typecheck --workspace=@chainrelease/shared && npm run typecheck --workspace=@chainrelease/blockchain && npm run typecheck --workspace=@chainrelease/sdk && npm run typecheck --workspace=@chainrelease/api && npm run typecheck --workspace=@chainrelease/worker && npm run typecheck --workspace=@chainrelease/web",
+    "db:migrate": "npm run db:migrate --workspace=@chainrelease/api",
+    "dev:api": "npm run dev --workspace=@chainrelease/api",
+    "dev:worker": "npm run dev --workspace=@chainrelease/worker",
+    "dev:web": "npm run dev --workspace=@chainrelease/web",
+    "test:contracts": "npm test --workspace=@chainrelease/contracts",
+    "test:blockchain": "npm test --workspace=@chainrelease/blockchain",
+    "test:sdk": "npm test --workspace=@chainrelease/sdk",
+    "test:worker": "npm test --workspace=@chainrelease/worker",
+    "test:api": "npm test --workspace=@chainrelease/api",
+    "test:web": "npm test --workspace=@chainrelease/web",
+    "test:e2e": "npm run test:e2e --workspace=@chainrelease/web",
+    "test": "npm run test:contracts && npm run test:blockchain && npm run test:sdk && npm run test:worker && npm run test:api && npm run test:web",
+    "chain:node": "npm run node --workspace=@chainrelease/contracts",
+    "chain:deploy:local": "npm run deploy:local --workspace=@chainrelease/contracts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  },
+  "overrides": {
+    "body-parser": "^1.20.9",
+    "file-type": ">=21.3.2",
+    "lodash": ">=4.17.24",
+    "multer": "^2.5.0",
+    "postcss": "^8.5.33",
+    "qs": "^6.16.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

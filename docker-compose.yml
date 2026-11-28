@@ -1,0 +1,183 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chainrelease-postgres
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-chainrelease}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - chainrelease-internal
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-chainrelease}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: chainrelease-redis
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command: >
+      sh -c 'if [ -n "$$REDIS_PASSWORD" ]; then
+        exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD";
+      else
+        exec redis-server --appendonly yes;
+      fi'
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - chainrelease-internal
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+    healthcheck:
+      test: ["CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli -a \"$$REDIS_PASSWORD\" ping; else redis-cli ping; fi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: chainrelease-api
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-chainrelease}
+      REDIS_URL: ${DOCKER_REDIS_URL:-redis://redis:6379}
+      USE_EXTERNAL_WORKER: "true"
+      ALLOW_LOCALHOST_RPC: ${ALLOW_LOCALHOST_RPC:-false}
+      PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-chainrelease_dev_access_secret_change_me_32chars_min}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-chainrelease_dev_refresh_secret_change_me_32chars_min}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      SOLC_CACHE_DIR: /home/node/.cache/chainrelease/solc
+    ports:
+      - "4000:4000"
+    volumes:
+      - solc_cache:/home/node/.cache/chainrelease/solc
+    networks:
+      - chainrelease-internal
+      - chainrelease-edge
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1536M
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.worker
+    container_name: chainrelease-worker
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-chainrelease}
+      REDIS_URL: ${DOCKER_REDIS_URL:-redis://redis:6379}
+      USE_EXTERNAL_WORKER: "true"
+      ALLOW_LOCALHOST_RPC: ${ALLOW_LOCALHOST_RPC:-false}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-chainrelease_dev_access_secret_change_me_32chars_min}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-chainrelease_dev_refresh_secret_change_me_32chars_min}
+      SOLC_CACHE_DIR: /home/node/.cache/chainrelease/solc
+    volumes:
+      - solc_cache:/home/node/.cache/chainrelease/solc
+    networks:
+      - chainrelease-internal
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('fs').accessSync('/tmp/worker-healthy')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+    container_name: chainrelease-web
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+    ports:
+      - "3000:3000"
+    networks:
+      - chainrelease-edge
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  chainrelease-internal:
+    driver: bridge
+  chainrelease-edge:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  solc_cache:
