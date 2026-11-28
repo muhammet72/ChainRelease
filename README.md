@@ -2,7 +2,7 @@
 
 > **Secure Every Contract. Verify Every Release.**
 
-[![Status](https://img.shields.io/badge/status-active%20development%20(pre--production)-orange)](#development-status)
+[![Status](<https://img.shields.io/badge/status-active%20development%20(pre--production)-orange>)](#development-status)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white)](#prerequisites)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](#technology-stack)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?logo=solidity&logoColor=white)](#smart-contract-development)
@@ -72,7 +72,7 @@ ChainRelease's intended product differentiation is the integration of three capa
 - **Release Governance** enforcing bytecode diffs, slot-by-slot storage layout compatibility checks, privileged role diffs, canonical manifest hashing, and separation-of-duties approval gates.
 - **Verifiable On-Chain Release History** backed by a non-custodial Solidity attestation contract (`ReleaseRegistry.sol`).
 
-*Note: This positioning represents ChainRelease's intended product differentiation rather than a claim of market uniqueness. Teams may use ChainRelease alongside specialized ecosystem tools such as OpenZeppelin, Tenderly, Certora, Forta, or Sourcify.*
+_Note: This positioning represents ChainRelease's intended product differentiation rather than a claim of market uniqueness. Teams may use ChainRelease alongside specialized ecosystem tools such as OpenZeppelin, Tenderly, Certora, Forta, or Sourcify._
 
 ---
 
@@ -92,16 +92,16 @@ ChainRelease addresses this fragmentation by linking source compilation, securit
 
 ## Core Capabilities
 
-| Capability | Summary | Status |
-| :--- | :--- | :--- |
-| **Smart Contract Registry** | Centralized inventory per organization and project with Solidity source, ABI, bytecode hashes, compiler settings, and proxy metadata. | Implemented |
-| **Security Analysis Engine** | `solc` AST-based verified rules, compiler warnings, heuristic risk detectors, and Slither JSON parser integration. | Partially Implemented *(host Slither CLI unverified)* |
-| **Bytecode & Proxy Verification** | `solc` compilation, CBOR metadata stripping, runtime bytecode hashing/comparison, and EIP-1967/UUPS/Beacon proxy inspection via `viem`. | Partially Implemented *(live testnet RPC unverified)* |
-| **Release Governance** | Version-to-version bytecode diff, slot-by-slot storage layout collision analysis, privileged role diff, canonical `manifestHash`, and multi-reviewer approvals without self-approval. | Implemented |
-| **On-Chain Release Attestation** | Non-custodial `ReleaseRegistry.sol` storing canonical release manifest hashes, bytecode/storage hashes, and revocation state. | Partially Implemented *(Hardhat local tested; Sepolia unverified)* |
-| **Blockchain Monitoring & Alerting** | `eth_getLogs` watcher for `Upgraded`, `OwnershipTransferred`, `RoleGranted`, and `RoleRevoked`, rule filtering, and HMAC-signed webhook/Slack notifications. | Partially Implemented *(local JSON-RPC tested; live testnet & Redis unverified)* |
-| **Developer API, SDK & CI/CD** | Versioned NestJS REST API (`/api/v1`), typed TypeScript SDK (`@chainrelease/sdk`), scoped `cr_live_*` API keys, and GitHub Actions workflow templates. | Partially Implemented *(Foundry, GitLab CI, Jenkins planned)* |
-| **Enterprise Multi-Tenancy & RBAC** | Organization isolation, role-based access control, scoped API keys, JWT refresh rotation, and immutable audit logs. | Implemented *(live PostgreSQL & HttpOnly cookie hardening pending)* |
+| Capability                           | Summary                                                                                                                                                                               | Status                                                                           |
+| :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------- |
+| **Smart Contract Registry**          | Centralized inventory per organization and project with Solidity source, ABI, bytecode hashes, compiler settings, and proxy metadata.                                                 | Implemented                                                                      |
+| **Security Analysis Engine**         | `solc` AST-based verified rules, compiler warnings, heuristic risk detectors, and Slither JSON parser integration.                                                                    | Partially Implemented _(host Slither CLI unverified)_                            |
+| **Bytecode & Proxy Verification**    | `solc` compilation, CBOR metadata stripping, runtime bytecode hashing/comparison, and EIP-1967/UUPS/Beacon proxy inspection via `viem`.                                               | Partially Implemented _(live testnet RPC unverified)_                            |
+| **Release Governance**               | Version-to-version bytecode diff, slot-by-slot storage layout collision analysis, privileged role diff, canonical `manifestHash`, and multi-reviewer approvals without self-approval. | Implemented                                                                      |
+| **On-Chain Release Attestation**     | Non-custodial `ReleaseRegistry.sol` storing canonical release manifest hashes, bytecode/storage hashes, and revocation state.                                                         | Partially Implemented _(Hardhat local tested; Sepolia unverified)_               |
+| **Blockchain Monitoring & Alerting** | `eth_getLogs` watcher for `Upgraded`, `OwnershipTransferred`, `RoleGranted`, and `RoleRevoked`, rule filtering, and HMAC-signed webhook/Slack notifications.                          | Partially Implemented _(local JSON-RPC tested; live testnet & Redis unverified)_ |
+| **Developer API, SDK & CI/CD**       | Versioned NestJS REST API (`/api/v1`), typed TypeScript SDK (`@chainrelease/sdk`), scoped `cr_live_*` API keys, and GitHub Actions workflow templates.                                | Partially Implemented _(Foundry, GitLab CI, Jenkins planned)_                    |
+| **Enterprise Multi-Tenancy & RBAC**  | Organization isolation, role-based access control, scoped API keys, JWT refresh rotation, and immutable audit logs.                                                                   | Implemented _(live PostgreSQL & HttpOnly cookie hardening pending)_              |
 
 ---
 
@@ -123,7 +123,7 @@ ChainRelease is organized as an **npm workspaces TypeScript monorepo** consistin
 
 ## System Architecture Diagram
 
-The diagram below illustrates the intended full-stack system architecture. Components marked *(live infra unverified)* exist in the repository and pass local/unit checks, but have not yet been verified against live PostgreSQL 16, Redis 7, Docker daemon, or public EVM testnets.
+The diagram below illustrates the intended full-stack system architecture. Components marked _(live infra unverified)_ exist in the repository and pass local/unit checks, but have not yet been verified against live PostgreSQL 16, Redis 7, Docker daemon, or public EVM testnets.
 
 ```mermaid
 flowchart TB
@@ -173,18 +173,18 @@ flowchart TB
 
 Every technology listed below has been directly verified in the repository's `package.json`, configuration files, and source code:
 
-| Layer | Verified Technologies & Versions | Location |
-| :--- | :--- | :--- |
-| **Monorepo & Tooling** | npm workspaces, Node.js `>=20.0.0`, TypeScript `^5.6.3`, `tsx ^4.19.2` | `package.json`, `tsconfig.base.json` |
-| **Frontend** | Next.js `14.2.18` (App Router), React `18.3.1`, Tailwind CSS `^3.4.14`, TanStack Query `^5.61.3`, React Hook Form `^7.53.2`, Zod `^3.23.8`, Recharts `^2.13.3`, Lucide React | `apps/web/package.json` |
-| **Backend API** | NestJS `^10.4.7`, Express `^4.21.1`, Helmet `^8.0.0`, `express-rate-limit ^7.4.1`, `bcryptjs ^2.4.3`, `jsonwebtoken ^9.0.2`, Zod `^3.23.8` | `apps/api/package.json` |
-| **Database & ORM** | Drizzle ORM `^0.36.4`, Drizzle Kit `^0.28.1`, `pg ^8.13.1` (PostgreSQL 16 target), `@electric-sql/pglite ^0.2.15` (local WASM driver) | `apps/api/src/db/` |
-| **Queue & Workers** | BullMQ `^5.28.2`, IORedis `^5.4.1`, in-process async fallback | `apps/api/src/queue/`, `apps/worker/` |
-| **Smart Contracts** | Solidity `0.8.24`, Hardhat `^2.22.15`, `@nomicfoundation/hardhat-toolbox ^5.0.0`, `@openzeppelin/contracts ^5.1.0` | `contracts/` |
-| **Blockchain & Security** | `solc 0.8.24` (AST & compilation), `viem ^2.21.53`, Slither JSON parser (external binary optional) | `packages/blockchain/` |
-| **SDK** | TypeScript (`@chainrelease/sdk`, native `fetch`) | `packages/sdk/` |
-| **Testing** | Vitest `^2.1.5`, Hardhat Test (Mocha/Chai), Supertest `^7.0.0`, React Testing Library `^16.0.1`, Playwright `^1.49.0` | Root & workspace `package.json` |
-| **Containerization & CI** | Dockerfiles (`node:20-alpine`, worker installs Python + `slither-analyzer` + `solc-select`), Docker Compose (`postgres:16-alpine`, `redis:7-alpine`), GitHub Actions | `infrastructure/docker/`, `docker-compose.yml`, `.github/workflows/ci.yml` |
+| Layer                     | Verified Technologies & Versions                                                                                                                                             | Location                                                                   |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| **Monorepo & Tooling**    | npm workspaces, Node.js `>=20.0.0`, TypeScript `^5.6.3`, `tsx ^4.19.2`                                                                                                       | `package.json`, `tsconfig.base.json`                                       |
+| **Frontend**              | Next.js `14.2.18` (App Router), React `18.3.1`, Tailwind CSS `^3.4.14`, TanStack Query `^5.61.3`, React Hook Form `^7.53.2`, Zod `^3.23.8`, Recharts `^2.13.3`, Lucide React | `apps/web/package.json`                                                    |
+| **Backend API**           | NestJS `^10.4.7`, Express `^4.21.1`, Helmet `^8.0.0`, `express-rate-limit ^7.4.1`, `bcryptjs ^2.4.3`, `jsonwebtoken ^9.0.2`, Zod `^3.23.8`                                   | `apps/api/package.json`                                                    |
+| **Database & ORM**        | Drizzle ORM `^0.36.4`, Drizzle Kit `^0.28.1`, `pg ^8.13.1` (PostgreSQL 16 target), `@electric-sql/pglite ^0.2.15` (local WASM driver)                                        | `apps/api/src/db/`                                                         |
+| **Queue & Workers**       | BullMQ `^5.28.2`, IORedis `^5.4.1`, in-process async fallback                                                                                                                | `apps/api/src/queue/`, `apps/worker/`                                      |
+| **Smart Contracts**       | Solidity `0.8.24`, Hardhat `^2.22.15`, `@nomicfoundation/hardhat-toolbox ^5.0.0`, `@openzeppelin/contracts ^5.1.0`                                                           | `contracts/`                                                               |
+| **Blockchain & Security** | `solc 0.8.24` (AST & compilation), `viem ^2.21.53`, Slither JSON parser (external binary optional)                                                                           | `packages/blockchain/`                                                     |
+| **SDK**                   | TypeScript (`@chainrelease/sdk`, native `fetch`)                                                                                                                             | `packages/sdk/`                                                            |
+| **Testing**               | Vitest `^2.1.5`, Hardhat Test (Mocha/Chai), Supertest `^7.0.0`, React Testing Library `^16.0.1`, Playwright `^1.49.0`                                                        | Root & workspace `package.json`                                            |
+| **Containerization & CI** | Dockerfiles (`node:20-alpine`, worker installs Python + `slither-analyzer` + `solc-select`), Docker Compose (`postgres:16-alpine`, `redis:7-alpine`), GitHub Actions         | `infrastructure/docker/`, `docker-compose.yml`, `.github/workflows/ci.yml` |
 
 ### Planned / Not Yet Implemented
 
@@ -199,33 +199,37 @@ Every technology listed below has been directly verified in the repository's `pa
 ## Core Modules
 
 ### Module 1 — Smart Contract Registry
+
 - **Status:** `Implemented`
 - **Purpose:** Maintains a centralized, multi-tenant inventory of smart contracts organized by organization, project, and EVM chain.
 - **Capabilities in Code:** Stores contract name, address, chain ID, deterministic `onchainContractId`, Solidity source code, multi-file `additionalSources`, compiler version and settings, ABI, creation/runtime bytecode hashes, storage layout, proxy metadata (`isProxy`, `proxyType`, `implementationAddress`, `adminAddress`), verification status, and version history (`contracts` and `contract_versions` tables).
 
 ### Module 2 — Smart Contract Security Analyzer
-- **Status:** `Partially Implemented` *(AST & heuristic engine implemented; live host Slither CLI execution unverified)*
+
+- **Status:** `Partially Implemented` _(AST & heuristic engine implemented; live host Slither CLI execution unverified)_
 - **Purpose:** Performs automated static security analysis on Solidity source code during registration and release preparation.
 - **Security Checks:**
 
-| Check Category | Target Risk | Classification in Code |
-| :--- | :--- | :--- |
-| Reentrancy | External calls before state updates (including internal cross-function paths) | Verified (`solc` AST) |
-| Selfdestruct | `selfdestruct` / `suicide` usage | Verified (`solc` AST) |
-| Unprotected Initializer | `initialize` / `init` functions lacking initializer guards | Verified (`solc` AST) |
-| Delegatecall | Dangerous `delegatecall` invocations | Verified (`solc` AST) |
-| Compiler Diagnostics | Solidity compiler warnings (`SOLC-WARN`) | Verified (`solc`) |
-| Access Control, `tx.origin`, Unchecked Calls, Integer/Arithmetic, Upgradeability | Pattern-based risk indicators requiring human review | Heuristic + Slither parser (when `slither` is installed) |
+| Check Category                                                                   | Target Risk                                                                   | Classification in Code                                   |
+| :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------- |
+| Reentrancy                                                                       | External calls before state updates (including internal cross-function paths) | Verified (`solc` AST)                                    |
+| Selfdestruct                                                                     | `selfdestruct` / `suicide` usage                                              | Verified (`solc` AST)                                    |
+| Unprotected Initializer                                                          | `initialize` / `init` functions lacking initializer guards                    | Verified (`solc` AST)                                    |
+| Delegatecall                                                                     | Dangerous `delegatecall` invocations                                          | Verified (`solc` AST)                                    |
+| Compiler Diagnostics                                                             | Solidity compiler warnings (`SOLC-WARN`)                                      | Verified (`solc`)                                        |
+| Access Control, `tx.origin`, Unchecked Calls, Integer/Arithmetic, Upgradeability | Pattern-based risk indicators requiring human review                          | Heuristic + Slither parser (when `slither` is installed) |
 
 - **Findings Classification:** Every scan explicitly separates **`verified`** findings (backed by `solc` AST or compiler evidence) from **`heuristic`** findings (potential risks requiring expert review) and attaches a mandatory disclaimer stating that automated analysis cannot prove the absence of vulnerabilities.
 
 ### Module 3 — Bytecode Verification
-- **Status:** `Partially Implemented` *(compilation, CBOR stripping, bytecode hashing, and proxy slot inspection implemented; live testnet RPC verification unverified)*
+
+- **Status:** `Partially Implemented` _(compilation, CBOR stripping, bytecode hashing, and proxy slot inspection implemented; live testnet RPC verification unverified)_
 - **Purpose:** Verifies that bytecode deployed on-chain matches the expected compiled Solidity source code.
 - **Why Bytecode Verification Is Non-Trivial:** Simple string comparison of compiled output against `eth_getCode` fails in practice because Solidity appends CBOR-encoded compiler metadata hashes, constructor arguments affect creation bytecode, optimizer runs and compiler versions alter opcodes, library addresses may be linked at deployment, and proxy contracts delegate execution to separate implementation contracts.
 - **Technical Approach:** `@chainrelease/blockchain` compiles Solidity source via `solc 0.8.24` (with `@openzeppelin/contracts/*` import resolution and compiler version validation), strips CBOR metadata before hashing runtime bytecode, compares against RPC-fetched bytecode via `viem`, and inspects EIP-1967 implementation, admin, and beacon storage slots (`proxy-detector.ts`).
 
 ### Module 4 — Release Governance
+
 - **Status:** `Implemented`
 - **Purpose:** Enforces structured, auditable smart contract versioning and approval gates prior to deployment or upgrade.
 - **Capabilities in Code:**
@@ -235,40 +239,44 @@ Every technology listed below has been directly verified in the repository's `pa
   - **Separation of Duties:** Enforces transactional `FOR UPDATE` locking during approval, blocks self-approval (`createdBy === reviewerId`), blocks approving `draft` releases directly, validates reviewer organization role, synchronizes `releases.manifest.approvals`, and records every action in `audit_logs`.
 
 ### Module 5 — Blockchain Monitoring & Alerting
-- **Status:** `Partially Implemented` *(`eth_getLogs` watcher, rule filtering, reorg lookback, and HMAC webhook/Slack delivery implemented and tested against local JSON-RPC; live testnet RPC & live Redis scheduler unverified)*
+
+- **Status:** `Partially Implemented` _(`eth_getLogs` watcher, rule filtering, reorg lookback, and HMAC webhook/Slack delivery implemented and tested against local JSON-RPC; live testnet RPC & live Redis scheduler unverified)_
 - **Purpose:** Continuously tracks critical post-deployment contract events and alerts engineering/security teams.
 - **Monitored Events:**
 
-| Event | Significance |
-| :--- | :--- |
-| `Upgraded` | Proxy implementation address change |
-| `OwnershipTransferred` | Contract ownership transfer |
-| `RoleGranted` | Privileged role assignment |
-| `RoleRevoked` | Privileged role revocation |
+| Event                  | Significance                        |
+| :--------------------- | :---------------------------------- |
+| `Upgraded`             | Proxy implementation address change |
+| `OwnershipTransferred` | Contract ownership transfer         |
+| `RoleGranted`          | Privileged role assignment          |
+| `RoleRevoked`          | Privileged role revocation          |
 
 - **Technical Approach:** Uses `viem` and `eth_getLogs` with ABI event decoding (`event-monitor.ts`), per-contract `lastCheckedBlock` tracking with reorg lookback, `monitoring_rules` filtering, BullMQ recurring jobs, and SSRF-protected, HMAC-SHA256-signed outbound webhook and Slack delivery (`webhook-delivery.ts`).
 - **Scope Boundary:** ChainRelease is a **detection, monitoring, and alerting platform**—it is **not** an inline transaction-blocking firewall and does not automatically pause or intercept on-chain transactions.
 
 ### Module 6 — On-Chain Release Registry (`ReleaseRegistry.sol`)
-- **Status:** `Partially Implemented` *(Solidity contract implemented and passing Hardhat unit tests; live Sepolia deployment and block explorer verification unverified)*
+
+- **Status:** `Partially Implemented` _(Solidity contract implemented and passing Hardhat unit tests; live Sepolia deployment and block explorer verification unverified)_
 - **Purpose:** Provides a tamper-evident on-chain record of approved smart contract releases.
 - **Capabilities in Code:**
   - Inherits OpenZeppelin `AccessControl` (`DEFAULT_ADMIN_ROLE`, `REGISTRAR_ROLE`) and `Pausable`.
   - Explicitly rejects all native ETH transfers (`receive()` / `fallback()` revert with `FundsNotAccepted`) — strictly non-custodial.
   - Supports project registration, authorized project signers, atomic project ownership transfer (`transferProjectOwnership`), release registration, on-chain release verification, release revocation with reason, and paginated contract version history (`getContractVersionHistoryPaginated`).
   - **Privacy & Gas Minimization:** Full Solidity source code and confidential metadata are **never** stored on-chain. Only cryptographic hashes (`projectId`, `contractId`, `manifestHash`, `bytecodeHash`, `storageLayoutHash`), public contract/implementation addresses, chain ID, version string, and timestamps are written to the chain.
-  - *Note: No production or testnet deployment address is claimed in this document until a verified deployment is completed.*
+  - _Note: No production or testnet deployment address is claimed in this document until a verified deployment is completed._
 
 ### Module 7 — Developer API, SDK & CI/CD Integration
-- **Status:** `Partially Implemented` *(REST API, TypeScript SDK, scoped API keys, HMAC webhooks, and GitHub Actions workflow templates implemented; Hardhat plugin, Foundry, GitLab CI, and Jenkins integrations planned)*
+
+- **Status:** `Partially Implemented` _(REST API, TypeScript SDK, scoped API keys, HMAC webhooks, and GitHub Actions workflow templates implemented; Hardhat plugin, Foundry, GitLab CI, and Jenkins integrations planned)_
 - **Purpose:** Embeds ChainRelease security checks, contract registration, release creation, and verification directly into developer workflows and CI/CD pipelines.
 
 ### Module 8 — Enterprise Organization, RBAC & Audit Logs
-- **Status:** `Implemented` *(core multi-tenant RBAC, API key scope enforcement, inactive user checks, and audit logging implemented and verified via PGlite E2E tests; live PostgreSQL verification and specialized Security Engineer/Auditor role expansion pending)*
+
+- **Status:** `Implemented` _(core multi-tenant RBAC, API key scope enforcement, inactive user checks, and audit logging implemented and verified via PGlite E2E tests; live PostgreSQL verification and specialized Security Engineer/Auditor role expansion pending)_
 - **Purpose:** Enables multi-team governance with tenant isolation and full operational traceability.
 - **Roles:**
   - **Implemented in `packages/shared` (`ORG_ROLES`):** `owner`, `admin`, `reviewer`, `developer`, `viewer`.
-  - **Target Enterprise Role Taxonomy (Roadmap Alignment):** Organization Admin (`owner`/`admin`), Developer (`developer`), Security Engineer *(planned specialization)*, Reviewer (`reviewer`), and Auditor (`viewer` / *(planned read-only audit specialization)*).
+  - **Target Enterprise Role Taxonomy (Roadmap Alignment):** Organization Admin (`owner`/`admin`), Developer (`developer`), Security Engineer _(planned specialization)_, Reviewer (`reviewer`), and Auditor (`viewer` / _(planned read-only audit specialization)_).
 - **API Key Scopes (`API_KEY_SCOPES`):** `read`, `write`, `scan`, `release`, `monitor` (enforced fail-closed via `OrgGuard` and `@RequireApiKeyScopes`).
 
 ---
@@ -287,23 +295,23 @@ flowchart LR
 
 ### 15-Stage Lifecycle Breakdown
 
-| Stage | Description | Current Implementation Status |
-| :--- | :--- | :--- |
-| 1. Organization registration | Create tenant organization and initial owner account | Implemented |
-| 2. Team creation & role assignment | Invite/manage members with RBAC roles (`owner`, `admin`, `reviewer`, `developer`, `viewer`) | Implemented |
-| 3. Blockchain project registration | Register project with default chain and deterministic `onchainProjectId` | Implemented |
-| 4. Smart contract registration | Register contract address, network, and metadata | Implemented |
-| 5. Solidity source submission | Submit single or multi-file Solidity source with compiler settings | Implemented |
-| 6. Security analysis | Run `solc` AST verified checks, heuristic detectors, and optional Slither parser | Partially Implemented *(Slither CLI unverified)* |
-| 7. Bytecode verification | Compile source, normalize CBOR metadata, and compare against RPC bytecode & proxy slots | Partially Implemented *(live RPC unverified)* |
-| 8. Release creation | Create candidate release linked to a contract version | Implemented |
-| 9. Version & storage layout comparison | Diff runtime bytecode, storage slots, and privileged roles against previous release | Implemented |
-| 10. Release review & approval | Enforce non-self, non-draft reviewer approval gates | Implemented |
-| 11. Release manifest generation | Compute canonical `manifestHash` and synchronize approval records | Implemented |
-| 12. On-chain attestation | Submit manifest hash to `ReleaseRegistry.sol` | Partially Implemented *(Hardhat local tested; Sepolia unverified)* |
-| 13. Deployment verification | Verify on-chain attestation record against database manifest | Partially Implemented *(live testnet unverified)* |
-| 14. Continuous blockchain monitoring | Poll `eth_getLogs` for upgrades, ownership transfers, and role changes | Partially Implemented *(local JSON-RPC tested; live testnet/Redis unverified)* |
-| 15. Security alerts & audit history | Dispatch HMAC-signed webhook/Slack notifications and record audit trail | Implemented *(live Redis worker queue unverified)* |
+| Stage                                  | Description                                                                                 | Current Implementation Status                                                  |
+| :------------------------------------- | :------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------- |
+| 1. Organization registration           | Create tenant organization and initial owner account                                        | Implemented                                                                    |
+| 2. Team creation & role assignment     | Invite/manage members with RBAC roles (`owner`, `admin`, `reviewer`, `developer`, `viewer`) | Implemented                                                                    |
+| 3. Blockchain project registration     | Register project with default chain and deterministic `onchainProjectId`                    | Implemented                                                                    |
+| 4. Smart contract registration         | Register contract address, network, and metadata                                            | Implemented                                                                    |
+| 5. Solidity source submission          | Submit single or multi-file Solidity source with compiler settings                          | Implemented                                                                    |
+| 6. Security analysis                   | Run `solc` AST verified checks, heuristic detectors, and optional Slither parser            | Partially Implemented _(Slither CLI unverified)_                               |
+| 7. Bytecode verification               | Compile source, normalize CBOR metadata, and compare against RPC bytecode & proxy slots     | Partially Implemented _(live RPC unverified)_                                  |
+| 8. Release creation                    | Create candidate release linked to a contract version                                       | Implemented                                                                    |
+| 9. Version & storage layout comparison | Diff runtime bytecode, storage slots, and privileged roles against previous release         | Implemented                                                                    |
+| 10. Release review & approval          | Enforce non-self, non-draft reviewer approval gates                                         | Implemented                                                                    |
+| 11. Release manifest generation        | Compute canonical `manifestHash` and synchronize approval records                           | Implemented                                                                    |
+| 12. On-chain attestation               | Submit manifest hash to `ReleaseRegistry.sol`                                               | Partially Implemented _(Hardhat local tested; Sepolia unverified)_             |
+| 13. Deployment verification            | Verify on-chain attestation record against database manifest                                | Partially Implemented _(live testnet unverified)_                              |
+| 14. Continuous blockchain monitoring   | Poll `eth_getLogs` for upgrades, ownership transfers, and role changes                      | Partially Implemented _(local JSON-RPC tested; live testnet/Redis unverified)_ |
+| 15. Security alerts & audit history    | Dispatch HMAC-signed webhook/Slack notifications and record audit trail                     | Implemented _(live Redis worker queue unverified)_                             |
 
 ---
 
@@ -311,15 +319,15 @@ flowchart LR
 
 ChainRelease targets EVM-compatible networks. The table below distinguishes between chains seeded in `apps/api/src/db/index.ts`, broader target networks, and verified runtime connectivity:
 
-| Network | Chain ID | Seeded in DB | Hardhat Config | Live Integration Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Hardhat Localhost** | `31337` | Yes | Yes | Implemented & Locally Tested |
-| **Ethereum Sepolia** | `11155111` | Yes | Yes | Configured; Live Deployment & RPC Unverified |
-| **Ethereum Mainnet** | `1` | Yes | No | Compatibility Target; Unverified |
-| **Arbitrum One** | `42161` | Yes | No | Compatibility Target; Unverified |
-| **Base Mainnet** | `8453` | Yes | No | Compatibility Target; Unverified |
-| **Optimism** | `10` | No *(configurable)* | No | Planned Target |
-| **Polygon** | `137` | No *(configurable)* | No | Planned Target |
+| Network               | Chain ID   | Seeded in DB        | Hardhat Config | Live Integration Status                      |
+| :-------------------- | :--------- | :------------------ | :------------- | :------------------------------------------- |
+| **Hardhat Localhost** | `31337`    | Yes                 | Yes            | Implemented & Locally Tested                 |
+| **Ethereum Sepolia**  | `11155111` | Yes                 | Yes            | Configured; Live Deployment & RPC Unverified |
+| **Ethereum Mainnet**  | `1`        | Yes                 | No             | Compatibility Target; Unverified             |
+| **Arbitrum One**      | `42161`    | Yes                 | No             | Compatibility Target; Unverified             |
+| **Base Mainnet**      | `8453`     | Yes                 | No             | Compatibility Target; Unverified             |
+| **Optimism**          | `10`       | No _(configurable)_ | No             | Planned Target                               |
+| **Polygon**           | `137`      | No _(configurable)_ | No             | Planned Target                               |
 
 ---
 
@@ -384,6 +392,7 @@ npm run build
 ## Local Development Setup
 
 For zero-infrastructure local development, `.env.example` defaults to:
+
 - `DATABASE_URL=pglite://.data/pglite` (embedded PostgreSQL WASM storage)
 - `USE_EXTERNAL_WORKER=false` (in-process asynchronous job execution)
 
@@ -398,7 +407,7 @@ For full-stack containerized setup (PostgreSQL 16, Redis 7, API, Worker, Web):
 docker compose up --build
 ```
 
-*Note: `docker compose config` has been validated, but live container build and startup via a running Docker daemon have not yet been verified in the project's CI/test environment.*
+_Note: `docker compose config` has been validated, but live container build and startup via a running Docker daemon have not yet been verified in the project's CI/test environment._
 
 ---
 
@@ -406,32 +415,32 @@ docker compose up --build
 
 All environment variables are validated via Zod in [`packages/config/src/index.ts`](packages/config/src/index.ts). Reference values are provided in [`.env.example`](.env.example).
 
-| Variable | Required | Default / Example Value | Purpose |
-| :--- | :--- | :--- | :--- |
-| `NODE_ENV` | No | `development` | Runtime environment (`development`, `test`, `production`) |
-| `LOG_LEVEL` | No | `info` | Logging verbosity (`debug`, `info`, `warn`, `error`) |
-| `API_PORT` | No | `4000` | Port for the NestJS API server |
-| `API_HOST` | No | `0.0.0.0` | Bind host for the NestJS API server |
-| `CORS_ORIGIN` | No | `http://localhost:3000` | Comma-separated allowed CORS origins |
-| `NEXT_PUBLIC_API_URL` | Yes *(web)* | `http://localhost:4000/api/v1` | Base API URL consumed by the Next.js frontend |
-| `DATABASE_URL` | Yes | `pglite://.data/pglite` | PostgreSQL connection URI (`postgresql://...`) or local `pglite://` / `memory://` |
-| `REDIS_URL` | Conditional | `redis://localhost:6379` | Redis connection URI (required when `USE_EXTERNAL_WORKER=true`) |
-| `USE_EXTERNAL_WORKER` | No | `false` | Set to `true` to dispatch BullMQ jobs to `apps/worker` via Redis |
-| `JWT_ACCESS_SECRET` | Yes *(prod)* | *(change in production, >=32 chars)* | Secret for signing JWT access tokens |
-| `JWT_REFRESH_SECRET` | Yes *(prod)* | *(change in production, >=32 chars)* | Secret for signing JWT refresh tokens |
-| `JWT_ACCESS_TTL` | No | `15m` | Access token lifetime |
-| `JWT_REFRESH_TTL` | No | `7d` | Refresh token lifetime |
-| `DEFAULT_CHAIN_ID` | No | `31337` | Default EVM chain ID for new projects |
-| `DEFAULT_RPC_URL` | No | `http://127.0.0.1:8545` | Default local EVM JSON-RPC endpoint |
-| `SEPOLIA_RPC_URL` | No | `https://rpc.sepolia.org` | Ethereum Sepolia RPC endpoint |
-| `ARBITRUM_RPC_URL` | No | `https://arb1.arbitrum.io/rpc` | Arbitrum One RPC endpoint |
-| `BASE_RPC_URL` | No | `https://mainnet.base.org` | Base Mainnet RPC endpoint |
-| `RELEASE_REGISTRY_ADDRESS` | Optional | *(empty)* | Deployed `ReleaseRegistry.sol` contract address |
-| `REGISTRY_SIGNER_PRIVATE_KEY` | Optional | *(empty — never commit)* | Signer key for local Hardhat or testnet registry writes only |
-| `ETHERSCAN_API_KEY` | Optional | *(empty)* | Etherscan API key for Hardhat contract verification |
-| `SLITHER_BIN` | No | `slither` | Path or binary name for optional Slither static analysis |
-| `PLATFORM_ADMIN_EMAILS` | Optional | *(empty)* | Comma-separated admin emails authorized for global chain management (`POST /api/v1/chains`) |
-| `ALLOW_LOCALHOST_RPC` | No | `true` | Allows localhost RPC URLs during local development (restrict in production) |
+| Variable                      | Required     | Default / Example Value              | Purpose                                                                                     |
+| :---------------------------- | :----------- | :----------------------------------- | :------------------------------------------------------------------------------------------ |
+| `NODE_ENV`                    | No           | `development`                        | Runtime environment (`development`, `test`, `production`)                                   |
+| `LOG_LEVEL`                   | No           | `info`                               | Logging verbosity (`debug`, `info`, `warn`, `error`)                                        |
+| `API_PORT`                    | No           | `4000`                               | Port for the NestJS API server                                                              |
+| `API_HOST`                    | No           | `0.0.0.0`                            | Bind host for the NestJS API server                                                         |
+| `CORS_ORIGIN`                 | No           | `http://localhost:3000`              | Comma-separated allowed CORS origins                                                        |
+| `NEXT_PUBLIC_API_URL`         | Yes _(web)_  | `http://localhost:4000/api/v1`       | Base API URL consumed by the Next.js frontend                                               |
+| `DATABASE_URL`                | Yes          | `pglite://.data/pglite`              | PostgreSQL connection URI (`postgresql://...`) or local `pglite://` / `memory://`           |
+| `REDIS_URL`                   | Conditional  | `redis://localhost:6379`             | Redis connection URI (required when `USE_EXTERNAL_WORKER=true`)                             |
+| `USE_EXTERNAL_WORKER`         | No           | `false`                              | Set to `true` to dispatch BullMQ jobs to `apps/worker` via Redis                            |
+| `JWT_ACCESS_SECRET`           | Yes _(prod)_ | _(change in production, >=32 chars)_ | Secret for signing JWT access tokens                                                        |
+| `JWT_REFRESH_SECRET`          | Yes _(prod)_ | _(change in production, >=32 chars)_ | Secret for signing JWT refresh tokens                                                       |
+| `JWT_ACCESS_TTL`              | No           | `15m`                                | Access token lifetime                                                                       |
+| `JWT_REFRESH_TTL`             | No           | `7d`                                 | Refresh token lifetime                                                                      |
+| `DEFAULT_CHAIN_ID`            | No           | `31337`                              | Default EVM chain ID for new projects                                                       |
+| `DEFAULT_RPC_URL`             | No           | `http://127.0.0.1:8545`              | Default local EVM JSON-RPC endpoint                                                         |
+| `SEPOLIA_RPC_URL`             | No           | `https://rpc.sepolia.org`            | Ethereum Sepolia RPC endpoint                                                               |
+| `ARBITRUM_RPC_URL`            | No           | `https://arb1.arbitrum.io/rpc`       | Arbitrum One RPC endpoint                                                                   |
+| `BASE_RPC_URL`                | No           | `https://mainnet.base.org`           | Base Mainnet RPC endpoint                                                                   |
+| `RELEASE_REGISTRY_ADDRESS`    | Optional     | _(empty)_                            | Deployed `ReleaseRegistry.sol` contract address                                             |
+| `REGISTRY_SIGNER_PRIVATE_KEY` | Optional     | _(empty — never commit)_             | Signer key for local Hardhat or testnet registry writes only                                |
+| `ETHERSCAN_API_KEY`           | Optional     | _(empty)_                            | Etherscan API key for Hardhat contract verification                                         |
+| `SLITHER_BIN`                 | No           | `slither`                            | Path or binary name for optional Slither static analysis                                    |
+| `PLATFORM_ADMIN_EMAILS`       | Optional     | _(empty)_                            | Comma-separated admin emails authorized for global chain management (`POST /api/v1/chains`) |
+| `ALLOW_LOCALHOST_RPC`         | No           | `true`                               | Allows localhost RPC URLs during local development (restrict in production)                 |
 
 **Security Warning:** Never commit `.env` files, production `JWT_*` secrets, RPC API keys, or private keys to version control.
 
@@ -447,7 +456,7 @@ npm run db:migrate
 ```
 
 - **Local Mode (`pglite://` or `memory://`):** Uses `@electric-sql/pglite` (verified in automated API tests).
-- **PostgreSQL 16 Mode (`postgresql://...`):** Uses `node-postgres` (`pg`). *Note: Live PostgreSQL 16 execution has not yet been verified in the current test environment.*
+- **PostgreSQL 16 Mode (`postgresql://...`):** Uses `node-postgres` (`pg`). _Note: Live PostgreSQL 16 execution has not yet been verified in the current test environment._
 
 ---
 
@@ -523,7 +532,7 @@ npm test --workspace=@chainrelease/worker
 npm run test:e2e
 ```
 
-*Note: Automated tests for `apps/api` run against in-memory PGlite (`memory://`) and trigger `pretest` compilation automatically. Live PostgreSQL 16, live Redis 7, Slither CLI, Sepolia testnet, and Playwright Chromium browser execution remain unverified.*
+_Note: Automated tests for `apps/api` run against in-memory PGlite (`memory://`) and trigger `pretest` compilation automatically. Live PostgreSQL 16, live Redis 7, Slither CLI, Sepolia testnet, and Playwright Chromium browser execution remain unverified._
 
 ---
 
@@ -532,6 +541,7 @@ npm run test:e2e
 ### REST API
 
 The NestJS backend exposes a versioned JSON REST API under `/api/v1` with standardized response envelopes (`ApiSuccessEnvelope<T>` / `ApiErrorEnvelope`). Authentication supports:
+
 - **JWT Bearer tokens** (`Authorization: Bearer <token>`) with refresh token rotation.
 - **Scoped Organization API Keys** (`X-API-Key: cr_live_...`) stored as SHA-256 hashes.
 
@@ -542,10 +552,10 @@ See [`docs/architecture/api-contracts.md`](docs/architecture/api-contracts.md) f
 The example below uses the **actual implemented methods** in [`packages/sdk/src/index.ts`](packages/sdk/src/index.ts):
 
 ```typescript
-import { ChainReleaseClient } from '@chainrelease/sdk';
+import { ChainReleaseClient } from "@chainrelease/sdk";
 
 const client = new ChainReleaseClient({
-  baseUrl: 'http://localhost:4000/api/v1',
+  baseUrl: "http://localhost:4000/api/v1",
   apiKey: process.env.CHAINRELEASE_API_KEY,
 });
 
@@ -553,21 +563,25 @@ const client = new ChainReleaseClient({
 const contract = await client.registerContract(orgId, {
   projectId,
   chainId: 31337,
-  name: 'Vault',
-  address: '0x0000000000000000000000000000000000000001',
-  version: '1.0.0',
+  name: "Vault",
+  address: "0x0000000000000000000000000000000000000001",
+  version: "1.0.0",
   sourceCode,
 });
 
 // 2. Trigger an asynchronous security scan and retrieve results
-const scan = await client.triggerSecurityScan(orgId, contractId, contractVersionId);
+const scan = await client.triggerSecurityScan(
+  orgId,
+  contractId,
+  contractVersionId,
+);
 const report = await client.getScan(orgId, scanId);
 
 // 3. Create a release candidate and verify on-chain attestation
 const release = await client.createRelease(orgId, {
   contractId,
   contractVersionId,
-  version: '1.0.0',
+  version: "1.0.0",
   requiredApprovals: 1,
 });
 
@@ -595,20 +609,20 @@ See [`docs/security/threat-model.md`](docs/security/threat-model.md) and [`docs/
 
 The status table below reflects direct inspection of the current repository and recorded QA evidence in [`docs/engineering/FINAL_RELEASE_REPORT.md`](docs/engineering/FINAL_RELEASE_REPORT.md):
 
-| Component | Status | Notes |
-| :--- | :--- | :--- |
-| Monorepo architecture & TypeScript workspaces | **Implemented** | All 7 workspaces build and typecheck cleanly |
-| `ReleaseRegistry.sol` & Hardhat suite | **Partially Implemented** | Contract implemented and locally tested; live Sepolia deployment & Etherscan verification unverified |
-| Compiler & bytecode/storage diffing | **Implemented** | Real `solc 0.8.24` multi-file compilation, CBOR stripping, storage slot & role diffing implemented |
-| Security analyzer (`solc` AST + heuristic + Slither parser) | **Partially Implemented** | AST & heuristic rules implemented; live `slither` CLI binary unverified on host |
-| Authentication, RBAC, API key scopes & SSRF protection | **Implemented** | Fail-closed scope/role guards, inactive user checks, self-approval block, and RPC SSRF controls implemented; `HttpOnly` cookie & prod secret fail-fast pending |
-| PostgreSQL schema & Drizzle migrations | **Partially Implemented** | 18-table SQL migration generated and verified on PGlite; live PostgreSQL 16 (`pg.Pool`) unverified |
-| External BullMQ worker (`apps/worker`) | **Partially Implemented** | 3-queue worker (`security-scans`, `blockchain-monitoring`, `notifications`) implemented; live Redis 7 unverified |
-| EVM event monitoring (`eth_getLogs`) | **Partially Implemented** | Real `eth_getLogs` watcher & rule filtering tested on local JSON-RPC; live testnet RPC unverified |
-| Webhook & Slack notifications | **Implemented** | SSRF-protected, HMAC-SHA256 signed delivery & GitHub CI YAML implemented |
-| Frontend web application (`apps/web`) | **Implemented** | 12 Next.js App Router pages wired to API; Playwright live Chromium E2E unverified |
-| Docker & Docker Compose deployment | **Partially Implemented** | Multi-stage Dockerfiles & Compose config validated; live Docker daemon build/up unverified |
-| Sepolia testnet integration | **Planned / Unverified** | Hardhat Sepolia network configured; live deployment and verification not yet executed |
+| Component                                                   | Status                    | Notes                                                                                                                                                          |
+| :---------------------------------------------------------- | :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo architecture & TypeScript workspaces               | **Implemented**           | All 7 workspaces build and typecheck cleanly                                                                                                                   |
+| `ReleaseRegistry.sol` & Hardhat suite                       | **Partially Implemented** | Contract implemented and locally tested; live Sepolia deployment & Etherscan verification unverified                                                           |
+| Compiler & bytecode/storage diffing                         | **Implemented**           | Real `solc 0.8.24` multi-file compilation, CBOR stripping, storage slot & role diffing implemented                                                             |
+| Security analyzer (`solc` AST + heuristic + Slither parser) | **Partially Implemented** | AST & heuristic rules implemented; live `slither` CLI binary unverified on host                                                                                |
+| Authentication, RBAC, API key scopes & SSRF protection      | **Implemented**           | Fail-closed scope/role guards, inactive user checks, self-approval block, and RPC SSRF controls implemented; `HttpOnly` cookie & prod secret fail-fast pending |
+| PostgreSQL schema & Drizzle migrations                      | **Partially Implemented** | 18-table SQL migration generated and verified on PGlite; live PostgreSQL 16 (`pg.Pool`) unverified                                                             |
+| External BullMQ worker (`apps/worker`)                      | **Partially Implemented** | 3-queue worker (`security-scans`, `blockchain-monitoring`, `notifications`) implemented; live Redis 7 unverified                                               |
+| EVM event monitoring (`eth_getLogs`)                        | **Partially Implemented** | Real `eth_getLogs` watcher & rule filtering tested on local JSON-RPC; live testnet RPC unverified                                                              |
+| Webhook & Slack notifications                               | **Implemented**           | SSRF-protected, HMAC-SHA256 signed delivery & GitHub CI YAML implemented                                                                                       |
+| Frontend web application (`apps/web`)                       | **Implemented**           | 12 Next.js App Router pages wired to API; Playwright live Chromium E2E unverified                                                                              |
+| Docker & Docker Compose deployment                          | **Partially Implemented** | Multi-stage Dockerfiles & Compose config validated; live Docker daemon build/up unverified                                                                     |
+| Sepolia testnet integration                                 | **Planned / Unverified**  | Hardhat Sepolia network configured; live deployment and verification not yet executed                                                                          |
 
 ---
 
@@ -675,7 +689,7 @@ Contributions are welcome. Before opening a pull request:
 
 This project is licensed under the **MIT License** (matching the `SPDX-License-Identifier: MIT` header in [`contracts/contracts/ReleaseRegistry.sol`](contracts/contracts/ReleaseRegistry.sol)).
 
-*Note: A standalone root `LICENSE` file is not yet present in this repository and should be added prior to public release.*
+_Note: A standalone root `LICENSE` file is not yet present in this repository and should be added prior to public release._
 
 ---
 
